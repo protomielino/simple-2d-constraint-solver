@@ -92,6 +92,13 @@ add_library(simple-2d-constraint-solver STATIC
     include/rotation_friction_constraint.h
 )
 
+# __forceinline is an MSVC-only keyword. Map it to plain inline for GCC/Clang.
+# PUBLIC because engine-sim includes these headers and must see the same macro.
+if(NOT MSVC)
+    target_compile_definitions(simple-2d-constraint-solver
+        PUBLIC "__forceinline=inline")
+endif()
+
 # GTEST
 
 enable_testing()
